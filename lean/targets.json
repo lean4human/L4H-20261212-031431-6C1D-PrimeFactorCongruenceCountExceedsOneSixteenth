@@ -31,11 +31,11 @@
         "locator": "Page eight, Conjecture One dot Two. The strict lower inequality for modulus sixteen and the threshold given for that modulus.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed the conjecture and gave the threshold for modulus sixteen based on his computations.",
-        "revision": "99598b04ca9f3578fab4e4d50f771f0d9c69574a",
-        "sha256": "866426cff615001ed775ac0c6d9e31463e1773ee43eb4e695af759c68012bb2b"
+        "revision": "2c0af5009fbf697b18025340f87c36ce7183f79c",
+        "sha256": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874"
       },
       "state": "preparing",
-      "target_digest": "4b44970e507fb245da685dcb8fbe6e07b195071e524584fe8e2e3f38299df030"
+      "target_digest": "a0eaf7a78428d608e513c76343e190ef67f26b9e738a9e42a5c8ea9b55f40d2f"
     }
   }
 }

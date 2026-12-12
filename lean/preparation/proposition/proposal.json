@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the following inequality true for every real $x\\ge 99$?",
+      "id": "every-real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (99 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, $\\Omega(k)$ is the number of prime factors of $k$, counted with multiplicity. In particular, $\\Omega(1)=0$.",
+      "id": "prime-factors-with-multiplicity",
+      "lean_fragment": "((Nat.primeFactorsList k).length : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 16\\mid(k-\\Omega(k))\\}\\bigr|>\\frac{x}{16}.",
+      "id": "positive-integer-congruence-count",
+      "lean_fragment": "((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun k => (16 : ℤ) ∣ ((k : ℤ) - ((Nat.primeFactorsList k).length : ℤ)))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl|\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 16\\mid(k-\\Omega(k))\\}\\bigr|>\\frac{x}{16}.\n$$",
+      "id": "strict-one-sixteenth-lower-bound",
+      "lean_fragment": "x / 16 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun k => (16 : ℤ) ∣ ((k : ℤ) - ((Nat.primeFactorsList k).length : ℤ)))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c0af5009fbf697b18025340f87c36ce7183f79c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the fixed modulus sixteen case with an inclusive lower threshold, an inclusive count of positive integers and a strict comparison with the real cutoff divided by sixteen.",
+      "credit": "Zhi-Wei Sun posed the conjecture and gave the threshold for modulus sixteen based on his computations. The source is On a pair of zeta functions, page eight of the author’s thirteenth arXiv version.",
+      "motivation": "Sun asked whether the count of positive integers congruent to their own prime factor totals modulo sixteen always exceeds one sixteenth of each real cutoff at least ninety-nine.",
+      "statement": "Is the following inequality true for every real $x\\ge 99$?\n$$\n\\bigl|\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 16\\mid(k-\\Omega(k))\\}\\bigr|>\\frac{x}{16}.\n$$",
+      "title": "Sun’s conjecture on counting prime-factor congruences modulo sixteen"
+    },
+    "zh": {
+      "contribution": "Lean 命题刻画原猜想的模十六情形，保留可取等的阈值、计数范围内的正整数端点，以及与实数截点十六分之一的严格比较。",
+      "credit": "孙智伟在《一对泽塔函数》第十三版第八页提出猜想，并依据计算列出模十六情形的阈值。素因子总数的定义见同版第一页。",
+      "motivation": "孙智伟提出，当实数截点至少为九十九时，与自身素因子总数模十六同余的正整数个数，是否总严格超过截点的十六分之一。",
+      "statement": "对每个实数 $x\\ge 99$，下列不等式是否成立？\n$$\n\\bigl|\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 16\\mid(k-\\Omega(k))\\}\\bigr|>\\frac{x}{16}.\n$$",
+      "title": "孙智伟关于模十六的素因子计数同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031431-6C1D-PrimeFactorCongruenceCountExceedsOneSixteenth",
+  "review_scope": {
+    "boundary_cases": "The cutoff may equal ninety-nine. The range includes its upper integer endpoint, excludes zero, and uses an empty prime factor list at one.",
+    "correspondence": {
+      "conclusion": "The count strictly exceeds one sixteenth of the real cutoff, as stated by Sun for this modulus.",
+      "correspondence": "The natural floor restricts the finite enumeration, the prime factor list length supplies the multiplicity count, and integer divisibility supplies the congruence.",
+      "definitions": "The count uses the total number of prime factors with multiplicity for each positive integer up to the cutoff.",
+      "hypotheses": "The cutoff is real and at least ninety-nine. The modulus is fixed to sixteen throughout the statement.",
+      "reviewer": "site-review-Z6x5laS1OQ7zaEtqNmfA2wnb1dOgXcOZUh44urvfjYY",
+      "scope": "This proposition formalizes the author’s explicitly listed modulus sixteen case, which has its own threshold.",
+      "source_statement": "Page eight of Sun’s thirteenth arXiv version gives a strict congruence-count lower bound and explicitly lists ninety-nine for modulus sixteen."
+    },
+    "dependencies": "The target imports Mathlib and uses its natural prime factor list, natural floor, finset operations and real and integer arithmetic.",
+    "domains": "The cutoff and quotient are real, the range elements and list length are natural, and the divisibility test is over integers.",
+    "nonvacuity": "Ninety-nine is an eligible cutoff. Seventeen lies in the range and its prime factor total is one, so it passes the congruence filter.",
+    "preparer": "site-publication-2c0af5009fbf697b18025340f87c36ce7183f79c",
+    "reviewer": "site-review-Z6x5laS1OQ7zaEtqNmfA2wnb1dOgXcOZUh44urvfjYY",
+    "source_sha256": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874",
+    "target_digest": "a0eaf7a78428d608e513c76343e190ef67f26b9e738a9e42a5c8ea9b55f40d2f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two. The strict lower inequality for modulus sixteen and the threshold given for that modulus.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture and gave the threshold for modulus sixteen based on his computations.",
+    "revision": "2c0af5009fbf697b18025340f87c36ce7183f79c",
+    "sha256": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874"
+  },
+  "source_digest": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874",
+  "sources": {
+    "README.md": {
+      "sha256": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (99 : ℝ) ≤ x →\n    x / 16 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun k => (16 : ℤ) ∣ ((k : ℤ) - ((Nat.primeFactorsList k).length : ℤ)))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "a0eaf7a78428d608e513c76343e190ef67f26b9e738a9e42a5c8ea9b55f40d2f"
+  },
+  "target_id": "proposition"
+}

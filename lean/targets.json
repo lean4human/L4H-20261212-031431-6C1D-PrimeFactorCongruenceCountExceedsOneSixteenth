@@ -24,6 +24,30 @@
           "value": "本题考察在指定阈值之后的每个实数截点，与自身素因子个数模十六同余的正整数是否始终多于均匀分布所对应的数量。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff may equal ninety-nine. The range includes its upper integer endpoint, excludes zero, and uses an empty prime factor list at one.",
+        "correspondence": {
+          "conclusion": "The count strictly exceeds one sixteenth of the real cutoff, as stated by Sun for this modulus.",
+          "correspondence": "The natural floor restricts the finite enumeration, the prime factor list length supplies the multiplicity count, and integer divisibility supplies the congruence.",
+          "definitions": "The count uses the total number of prime factors with multiplicity for each positive integer up to the cutoff.",
+          "hypotheses": "The cutoff is real and at least ninety-nine. The modulus is fixed to sixteen throughout the statement.",
+          "reviewer": "site-review-Z6x5laS1OQ7zaEtqNmfA2wnb1dOgXcOZUh44urvfjYY",
+          "scope": "This proposition formalizes the author’s explicitly listed modulus sixteen case, which has its own threshold.",
+          "source_statement": "Page eight of Sun’s thirteenth arXiv version gives a strict congruence-count lower bound and explicitly lists ninety-nine for modulus sixteen."
+        },
+        "dependencies": "The target imports Mathlib and uses its natural prime factor list, natural floor, finset operations and real and integer arithmetic.",
+        "domains": "The cutoff and quotient are real, the range elements and list length are natural, and the divisibility test is over integers.",
+        "evidence": {
+          "audit_sha256": "046dd66d9b2fe5fabd4be5bd3ab1d1e29c8a6257c38b72fee710ca7406fff0b6",
+          "owner_pull_request": 2,
+          "proposal_sha256": "afe475b58ac10711c4e3edda7e2c1b2c7952abb5c4bafa66e68fd47f557d1a61"
+        },
+        "nonvacuity": "Ninety-nine is an eligible cutoff. Seventeen lies in the range and its prime factor total is one, so it passes the congruence filter.",
+        "preparer": "site-publication-2c0af5009fbf697b18025340f87c36ce7183f79c",
+        "reviewer": "site-review-Z6x5laS1OQ7zaEtqNmfA2wnb1dOgXcOZUh44urvfjYY",
+        "source_sha256": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874",
+        "target_digest": "a0eaf7a78428d608e513c76343e190ef67f26b9e738a9e42a5c8ea9b55f40d2f"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "2c0af5009fbf697b18025340f87c36ce7183f79c",
         "sha256": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a0eaf7a78428d608e513c76343e190ef67f26b9e738a9e42a5c8ea9b55f40d2f"
     }
   }

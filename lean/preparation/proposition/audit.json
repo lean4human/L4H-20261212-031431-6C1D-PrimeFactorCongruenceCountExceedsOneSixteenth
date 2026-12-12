@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint ninety-nine and noninteger cutoffs above it are both included by the universal quantifier.",
+      "clause": "every-real-cutoff",
+      "conclusion": "Every real cutoff satisfying that threshold must meet the strict lower bound on the count.",
+      "definitions": "Sun uses the cutoff to bound the counted integers and also as the real numerator in the comparison.",
+      "dependencies": "The real type, ordering and implication suffice for the threshold part of the frozen proposition.",
+      "hypotheses": "The only cutoff assumption is the inclusive threshold ninety-nine listed by Sun for modulus sixteen.",
+      "nonvacuity": "Ninety-nine satisfies the antecedent, so the quantified implication has eligible real inputs.",
+      "quantifiers": "For every real cutoff the implication imposes the bound whenever the cutoff is at least ninety-nine.",
+      "scope_and_credit": "The author explicitly assigns this threshold to modulus sixteen in Conjecture One dot Two on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime factor list of one is empty, so its length agrees with the stated zero convention.",
+      "clause": "prime-factors-with-multiplicity",
+      "conclusion": "The list length supplies the total prime factor count used in Sun’s difference, with an integer cast.",
+      "definitions": "The natural-number prime factor list contains repeated prime factors according to their multiplicities.",
+      "dependencies": "The frozen target uses the explicit Mathlib natural-number prime factor list and its list length.",
+      "hypotheses": "The interval begins at one and supplies a natural number to the explicit prime factor list function.",
+      "nonvacuity": "A prime such as seventeen has a one-element list and gives a concrete input for the definition.",
+      "quantifiers": "The prime factor total is evaluated separately for each positive integer admitted to the range.",
+      "scope_and_credit": "Sun defines capital omega in the abstract as the total number of prime factors counted with multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero lies outside the interval and an integer equal to the cutoff is included. Integer subtraction preserves negative differences.",
+      "clause": "positive-integer-congruence-count",
+      "conclusion": "The cardinality of the filtered finset gives exactly the number of integers satisfying Sun’s congruence.",
+      "definitions": "The inclusive natural interval through the natural floor enumerates exactly those positive integers.",
+      "dependencies": "The definition uses the Mathlib natural floor, finset interval and filter, and integer divisibility.",
+      "hypotheses": "The filter tests divisibility of the integer difference by sixteen for every element of that interval.",
+      "nonvacuity": "At every eligible cutoff, seventeen is included and its difference from its prime factor count is sixteen.",
+      "quantifiers": "At each eligible real cutoff, the count ranges over every positive integer at most that cutoff.",
+      "scope_and_credit": "The set in Sun’s conjecture specializes to divisibility by sixteen with the positive counting variable renamed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a fractional cutoff the count uses the natural floor while the quotient uses the original real cutoff. Equality fails the strict bound.",
+      "clause": "strict-one-sixteenth-lower-bound",
+      "conclusion": "Writing the quotient on the left with less-than expresses exactly the count strictly greater than the quotient.",
+      "definitions": "Lean casts the filtered cardinality to the reals and divides the original real cutoff by sixteen.",
+      "dependencies": "The real comparison combines the finset cardinality with real division and the natural-to-real cast.",
+      "hypotheses": "The inequality uses the positive modulus sixteen as its denominator and the cutoff is at least ninety-nine.",
+      "nonvacuity": "The inequality is instantiated at ninety-nine, where the real quotient is defined and the count is finite.",
+      "quantifiers": "The strict lower bound holds in the proposed statement separately for each eligible real cutoff.",
+      "scope_and_credit": "This is the strict greater-than branch of Conjecture One dot Two for the author’s fixed modulus sixteen case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "afe475b58ac10711c4e3edda7e2c1b2c7952abb5c4bafa66e68fd47f557d1a61",
+  "repository": "lean4human/L4H-20261212-031431-6C1D-PrimeFactorCongruenceCountExceedsOneSixteenth",
+  "reviewer_operation": "site-review-Z6x5laS1OQ7zaEtqNmfA2wnb1dOgXcOZUh44urvfjYY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sun’s abstract defines the multiplicity count and page eight lists modulus sixteen and the inclusive threshold ninety-nine. The clauses cover the real cutoff, the multiplicity convention, the finite range and divisibility filter, and the strict comparison with real division. The frozen target expresses the entire fixed modulus sixteen assertion of Conjecture One dot Two.",
+  "source_digest": "92a47dc752bc08d4ac71e897bb7500f66bcf02b7896b9c94b3e6799c37a32874",
+  "target_id": "proposition"
+}

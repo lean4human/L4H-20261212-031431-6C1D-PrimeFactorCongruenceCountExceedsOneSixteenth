@@ -24,6 +24,30 @@
           "value": "本题考察在指定阈值之后的每个实数截点，与自身素因子个数模十六同余的正整数是否始终多于均匀分布所对应的数量。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold is inclusive, the candidate range includes one, the prime factor count of one is zero, the upper candidate endpoint is the floor, and the comparison is strict.",
+        "correspondence": {
+          "conclusion": "At each eligible cutoff, the size of the congruence class among the integers counted must strictly exceed one sixteenth of the cutoff.",
+          "correspondence": "Lean enumerates the positive integers up to the natural floor, uses the length of the prime factor list, filters by integer divisibility, and compares the real cardinality with the real cutoff divided by sixteen.",
+          "definitions": "The prime factor count includes multiplicity, is zero at one, and is used in an integer difference whose divisibility by sixteen determines membership.",
+          "hypotheses": "Each real cutoff must be at least ninety-nine. The counting variable ranges over positive integers at most that cutoff.",
+          "reviewer": "site-review-uIX4As59m-EOyZ6lHEKLLzD7PrNNiWnCZN-xpXKWSb8",
+          "scope": "The proposition captures the separately listed modulus sixteen assertion with its stated threshold.",
+          "source_statement": "On page eight of the thirteenth arXiv version of On a pair of zeta functions, Sun lists the modulus sixteen instance of Conjecture One dot Two with threshold ninety-nine."
+        },
+        "dependencies": "The proposition uses Mathlib for the real order, natural floor, finite intervals, prime factor lists, integer divisibility, and casts between the number domains.",
+        "domains": "The cutoff and the final comparison are real. The candidate interval and prime factor list use natural numbers. The subtraction and divisibility test use integers.",
+        "evidence": {
+          "audit_sha256": "f8b7428cb4f60b9f49397d75941f6a62e6f7659a18d6700b426ff32a559909d2",
+          "owner_pull_request": 3,
+          "proposal_sha256": "2e7fc37e15fe92a69cff591a6259a244f677c755c8bc2952067d4b75a5496dc0"
+        },
+        "nonvacuity": "The real threshold ninety-nine is an admissible input and yields a finite candidate interval with members, including seventeen, which passes the divisibility filter.",
+        "preparer": "site-publication-c9f140a340f462d335c59e65ed6f5786240e7b59",
+        "reviewer": "site-review-uIX4As59m-EOyZ6lHEKLLzD7PrNNiWnCZN-xpXKWSb8",
+        "source_sha256": "a422f77b0f6c37e8884e909d493eceacfaa91c93bb66b8d140d0e8da2e97b115",
+        "target_digest": "80ee5174eee2e81329d46e6f77966a0a1e82b8942d53ca45a426372420421223"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "c9f140a340f462d335c59e65ed6f5786240e7b59",
         "sha256": "a422f77b0f6c37e8884e909d493eceacfaa91c93bb66b8d140d0e8da2e97b115"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "80ee5174eee2e81329d46e6f77966a0a1e82b8942d53ca45a426372420421223"
     }
   }

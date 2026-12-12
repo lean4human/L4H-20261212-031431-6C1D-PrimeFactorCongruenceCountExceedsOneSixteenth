@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the following inequality true for every real $x\\ge 99$?",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (99 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\{k\\in\\mathbb{Z}_{>0} : k\\le x,",
+      "id": "positive-integer-range",
+      "lean_fragment": "Finset.Icc (1 : ℕ) ⌊x⌋₊",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, $\\Omega(k)$ is the number of prime factors of $k$, counted with multiplicity. In particular, $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(Nat.primeFactorsList k).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "16\\mid(k-\\Omega(k))",
+      "id": "integer-divisibility",
+      "lean_fragment": "(fun (k : ℕ) => (16 : ℤ) ∣ ((k : ℤ) - ((Nat.primeFactorsList k).length : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl|\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 16\\mid(k-\\Omega(k))\\}\\bigr|>\\frac{x}{16}.\n$$",
+      "id": "strict-real-count-bound",
+      "lean_fragment": "x / 16 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun (k : ℕ) => (16 : ℤ) ∣ ((k : ℤ) - ((Nat.primeFactorsList k).length : ℤ)))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c9f140a340f462d335c59e65ed6f5786240e7b59",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts positive integers up to each real cutoff beginning at ninety-nine, and compares that count strictly with one sixteenth of the cutoff.",
+      "credit": "Zhi-Wei Sun proposed this instance of Conjecture One dot Two and listed the threshold for modulus sixteen based on his computations.",
+      "motivation": "Sun asks whether the positive integers that agree with their prime factor count modulo sixteen always occur more often than the uniform share after the stated threshold is reached.",
+      "statement": "Is the following inequality true for every real $x\\ge 99$?\n$$\n\\bigl|\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 16\\mid(k-\\Omega(k))\\}\\bigr|>\\frac{x}{16}.\n$$",
+      "title": "Sun’s conjecture on counting prime-factor congruences modulo sixteen"
+    },
+    "zh": {
+      "contribution": "形式化陈述对每个至少为九十九的实数截点，统计不超过截点且满足同余条件的正整数，并将所得个数与截点的十六分之一作严格比较。",
+      "credit": "孙智伟在猜想一点二中提出该子问，并根据计算给出了模十六情形的阈值。",
+      "motivation": "孙智伟询问，从达到给定阈值起，满足与自身素因子个数模十六同余的正整数个数，是否始终超过均匀分布给出的份额。",
+      "statement": "对每个实数 $x\\ge 99$，下列不等式是否成立？\n$$\n\\bigl|\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 16\\mid(k-\\Omega(k))\\}\\bigr|>\\frac{x}{16}.\n$$",
+      "title": "孙智伟关于模十六的素因子计数同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031431-6C1D-PrimeFactorCongruenceCountExceedsOneSixteenth",
+  "review_scope": {
+    "boundary_cases": "The threshold is inclusive, the candidate range includes one, the prime factor count of one is zero, the upper candidate endpoint is the floor, and the comparison is strict.",
+    "correspondence": {
+      "conclusion": "At each eligible cutoff, the size of the congruence class among the integers counted must strictly exceed one sixteenth of the cutoff.",
+      "correspondence": "Lean enumerates the positive integers up to the natural floor, uses the length of the prime factor list, filters by integer divisibility, and compares the real cardinality with the real cutoff divided by sixteen.",
+      "definitions": "The prime factor count includes multiplicity, is zero at one, and is used in an integer difference whose divisibility by sixteen determines membership.",
+      "hypotheses": "Each real cutoff must be at least ninety-nine. The counting variable ranges over positive integers at most that cutoff.",
+      "reviewer": "site-review-uIX4As59m-EOyZ6lHEKLLzD7PrNNiWnCZN-xpXKWSb8",
+      "scope": "The proposition captures the separately listed modulus sixteen assertion with its stated threshold.",
+      "source_statement": "On page eight of the thirteenth arXiv version of On a pair of zeta functions, Sun lists the modulus sixteen instance of Conjecture One dot Two with threshold ninety-nine."
+    },
+    "dependencies": "The proposition uses Mathlib for the real order, natural floor, finite intervals, prime factor lists, integer divisibility, and casts between the number domains.",
+    "domains": "The cutoff and the final comparison are real. The candidate interval and prime factor list use natural numbers. The subtraction and divisibility test use integers.",
+    "nonvacuity": "The real threshold ninety-nine is an admissible input and yields a finite candidate interval with members, including seventeen, which passes the divisibility filter.",
+    "preparer": "site-publication-c9f140a340f462d335c59e65ed6f5786240e7b59",
+    "reviewer": "site-review-uIX4As59m-EOyZ6lHEKLLzD7PrNNiWnCZN-xpXKWSb8",
+    "source_sha256": "a422f77b0f6c37e8884e909d493eceacfaa91c93bb66b8d140d0e8da2e97b115",
+    "target_digest": "80ee5174eee2e81329d46e6f77966a0a1e82b8942d53ca45a426372420421223"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two. The strict lower inequality for modulus sixteen and the threshold given for that modulus.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture and gave the threshold for modulus sixteen based on his computations.",
+    "revision": "c9f140a340f462d335c59e65ed6f5786240e7b59",
+    "sha256": "a422f77b0f6c37e8884e909d493eceacfaa91c93bb66b8d140d0e8da2e97b115"
+  },
+  "source_digest": "a422f77b0f6c37e8884e909d493eceacfaa91c93bb66b8d140d0e8da2e97b115",
+  "sources": {
+    "README.md": {
+      "sha256": "a422f77b0f6c37e8884e909d493eceacfaa91c93bb66b8d140d0e8da2e97b115"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (99 : ℝ) ≤ x →\n    x / 16 <\n      (((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n        (fun (k : ℕ) => (16 : ℤ) ∣ ((k : ℤ) - ((Nat.primeFactorsList k).length : ℤ)))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "80ee5174eee2e81329d46e6f77966a0a1e82b8942d53ca45a426372420421223"
+  },
+  "target_id": "proposition"
+}

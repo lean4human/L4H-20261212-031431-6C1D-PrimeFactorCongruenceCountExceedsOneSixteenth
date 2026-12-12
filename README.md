@@ -23,7 +23,7 @@ Location: Page eight, Conjecture One dot Two. The strict lower inequality for mo
 
 Zhi-Wei Sun posed the conjecture and gave the threshold for modulus sixteen based on his computations.
 
-Previous manuscript commit: `99598b04ca9f3578fab4e4d50f771f0d9c69574a`
+Previous manuscript commit: `2c0af5009fbf697b18025340f87c36ce7183f79c`
 
 ## 中文题面
 

@@ -24,6 +24,30 @@
           "value": "本题考察在指定阈值之后的每个实数截点，与自身素因子个数模十六同余的正整数是否始终多于均匀分布所对应的数量。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff ninety-nine is included. A noninteger cutoff determines the candidate set through its floor and the benchmark through its full real value.",
+        "correspondence": {
+          "conclusion": "The cardinality of the filtered set, viewed as a real number, must be strictly greater than the original real cutoff divided by sixteen.",
+          "correspondence": "The natural floor changes only the upper bound for integer candidates. Integer divisibility and real comparison preserve the source predicate and its direction.",
+          "definitions": "Capital omega counts all prime factors with multiplicity. The counted integers are positive and are congruent to that count modulo sixteen.",
+          "hypotheses": "The cutoff is a real number at least ninety-nine. Positive integer candidates run through the inclusive natural floor of the cutoff.",
+          "reviewer": "site-review-2B5Fy2tLZ8NgvvABlrrAeubnc1kZq5Kgni3QYNdXTns",
+          "scope": "The source explicitly lists modulus sixteen with its own threshold in Conjecture One dot Two. This review covers that fixed case.",
+          "source_statement": "Page eight of Sun’s cited preprint asks for the strict counting inequality at every real cutoff at or above the listed threshold for modulus sixteen."
+        },
+        "dependencies": "The statement uses Mathlib real and integer arithmetic, natural floor, lists of prime factors and finite intervals with filtering and cardinality.",
+        "domains": "Cutoffs are real, the candidates and cardinalities are natural numbers, and the difference tested for divisibility is an integer.",
+        "evidence": {
+          "audit_sha256": "161c46ac8916fb4440dcbabd83d7ee0c2c2fe9034070dff52df16786a529f539",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b39bf9b0391f04f0e0b602167cadc282ce37611785a9293993f4eaa72a92ab74"
+        },
+        "nonvacuity": "The real cutoff ninety-nine meets the premise. Its finite candidate interval includes every positive natural number from one through ninety-nine.",
+        "preparer": "site-publication-99598b04ca9f3578fab4e4d50f771f0d9c69574a",
+        "reviewer": "site-review-2B5Fy2tLZ8NgvvABlrrAeubnc1kZq5Kgni3QYNdXTns",
+        "source_sha256": "866426cff615001ed775ac0c6d9e31463e1773ee43eb4e695af759c68012bb2b",
+        "target_digest": "4b44970e507fb245da685dcb8fbe6e07b195071e524584fe8e2e3f38299df030"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "99598b04ca9f3578fab4e4d50f771f0d9c69574a",
         "sha256": "866426cff615001ed775ac0c6d9e31463e1773ee43eb4e695af759c68012bb2b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b44970e507fb245da685dcb8fbe6e07b195071e524584fe8e2e3f38299df030"
     }
   }
